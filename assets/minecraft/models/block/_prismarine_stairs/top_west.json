@@ -1,1 +1,5 @@
-{"parent":"better-3d-blocks_templates:block/stairs/prismarine/top_west","textures":{"all":"minecraft:block/4p"},"credit":"Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"}
+{
+  "parent": "better-3d-blocks_templates:block/stairs/prismarine/top_west",
+  "textures": { "all": "minecraft:block/4p" },
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+}

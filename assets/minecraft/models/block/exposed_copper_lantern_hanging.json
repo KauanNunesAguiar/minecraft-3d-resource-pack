@@ -1,1 +1,7 @@
-{"format_version":"1.21.11","credit":"Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved","ambientocclusion":false,"textures":{"1":"block/24","particle":"block/24","all":"block/0e"},"parent":"block/lantern_hanging"}
+{
+  "format_version": "1.21.11",
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved",
+  "ambientocclusion": false,
+  "textures": { "1": "block/24", "particle": "block/24", "all": "block/0e" },
+  "parent": "block/lantern_hanging"
+}

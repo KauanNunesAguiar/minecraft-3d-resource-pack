@@ -1,1 +1,5 @@
-{"parent":"better-3d-blocks_templates:block/stairs/bricked/top_inner_sw","textures":{"all":"minecraft:block/5k"},"credit":"Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"}
+{
+  "parent": "better-3d-blocks_templates:block/stairs/bricked/top_inner_sw",
+  "textures": { "all": "minecraft:block/5k" },
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+}

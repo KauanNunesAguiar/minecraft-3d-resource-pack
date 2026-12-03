@@ -1,1 +1,11 @@
-{"parent":"better-3d-blocks_templates:block/crafting_table","textures":{"down":"betternether:block/nether_sakura_planks","up":"betternether:block/nether_sakura_crafting_table_top","particle":"betternether:block/nether_sakura_crafting_table_front","north":"betternether:block/nether_sakura_crafting_table_front","east":"betternether:block/nether_sakura_crafting_table_side"},"credit":"Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"}
+{
+  "parent": "better-3d-blocks_templates:block/crafting_table",
+  "textures": {
+    "down": "betternether:block/nether_sakura_planks",
+    "up": "betternether:block/nether_sakura_crafting_table_top",
+    "particle": "betternether:block/nether_sakura_crafting_table_front",
+    "north": "betternether:block/nether_sakura_crafting_table_front",
+    "east": "betternether:block/nether_sakura_crafting_table_side"
+  },
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+}

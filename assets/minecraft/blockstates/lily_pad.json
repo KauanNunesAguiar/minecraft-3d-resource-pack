@@ -1,1 +1,11 @@
-{"variants":{"":[{"model":"block/lily_pad"},{"model":"block/lily_pad","y":90},{"model":"block/lily_pad","y":180},{"model":"block/lily_pad","y":270}]},"credit":"Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"}
+{
+  "variants": {
+    "": [
+      { "model": "block/lily_pad" },
+      { "model": "block/lily_pad", "y": 90 },
+      { "model": "block/lily_pad", "y": 180 },
+      { "model": "block/lily_pad", "y": 270 }
+    ]
+  },
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+}

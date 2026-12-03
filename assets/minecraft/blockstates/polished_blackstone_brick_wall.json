@@ -1,1 +1,59 @@
-{"multipart":[{"when":{"up":"true"},"apply":{"model":"minecraft:block/walls/bricked/polished_blackstone_brick_wall_post"}},{"when":{"north":"low"},"apply":{"model":"minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_north"}},{"when":{"east":"low"},"apply":{"model":"minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_east"}},{"when":{"south":"low"},"apply":{"model":"minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_south"}},{"when":{"west":"low"},"apply":{"model":"minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_west"}},{"when":{"north":"tall"},"apply":{"model":"minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_tall_north"}},{"when":{"east":"tall"},"apply":{"model":"minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_tall_east"}},{"when":{"south":"tall"},"apply":{"model":"minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_tall_south"}},{"when":{"west":"tall"},"apply":{"model":"minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_tall_west"}}],"credit":"Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"}
+{
+  "multipart": [
+    {
+      "when": { "up": "true" },
+      "apply": {
+        "model": "minecraft:block/walls/bricked/polished_blackstone_brick_wall_post"
+      }
+    },
+    {
+      "when": { "north": "low" },
+      "apply": {
+        "model": "minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_north"
+      }
+    },
+    {
+      "when": { "east": "low" },
+      "apply": {
+        "model": "minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_east"
+      }
+    },
+    {
+      "when": { "south": "low" },
+      "apply": {
+        "model": "minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_south"
+      }
+    },
+    {
+      "when": { "west": "low" },
+      "apply": {
+        "model": "minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_west"
+      }
+    },
+    {
+      "when": { "north": "tall" },
+      "apply": {
+        "model": "minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_tall_north"
+      }
+    },
+    {
+      "when": { "east": "tall" },
+      "apply": {
+        "model": "minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_tall_east"
+      }
+    },
+    {
+      "when": { "south": "tall" },
+      "apply": {
+        "model": "minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_tall_south"
+      }
+    },
+    {
+      "when": { "west": "tall" },
+      "apply": {
+        "model": "minecraft:block/walls/bricked/polished_blackstone_brick_wall_side_tall_west"
+      }
+    }
+  ],
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+}
