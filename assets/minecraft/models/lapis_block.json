@@ -1,5 +1,0 @@
-{
-  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved",
-  "textures": { "0": "block/2y", "particle": "block/2y" },
-  "parent": "templates:block/_base_block/mineral_block"
-}

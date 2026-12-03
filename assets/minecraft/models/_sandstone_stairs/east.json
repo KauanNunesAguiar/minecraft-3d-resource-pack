@@ -1,9 +1,0 @@
-{
-  "parent": "templates:block/stairs/sandstone/east",
-  "textures": {
-    "side": "minecraft:block/53",
-    "top": "minecraft:block/55",
-    "bottom": "minecraft:block/54"
-  },
-  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
-}

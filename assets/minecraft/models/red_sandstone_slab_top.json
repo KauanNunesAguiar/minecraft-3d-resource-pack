@@ -1,9 +1,0 @@
-{
-  "parent": "templates:block/slabs/sandstone_top",
-  "textures": {
-    "side": "minecraft:block/4x",
-    "top": "minecraft:block/4z",
-    "bottom": "minecraft:block/4y"
-  },
-  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
-}
