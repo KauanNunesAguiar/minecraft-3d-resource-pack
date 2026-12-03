@@ -1,5 +1,5 @@
 {
-  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved",
-  "textures": { "particle": "block/copper_bars", "all": "block/copper_bars" },
-  "parent": "better-3d-blocks_templates:block/bars/side"
+    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved",
+    "textures": { "particle": "block/copper_bars", "all": "block/copper_bars" },
+    "parent": "model_templates:block/bars/side"
 }

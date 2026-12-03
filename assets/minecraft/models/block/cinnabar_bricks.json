@@ -1,8 +1,8 @@
 {
-  "parent": "better-3d-blocks_templates:block/block_bricks",
-  "textures": {
-    "0": "block/cinnabar_bricks",
-    "particle": "block/cinnabar_bricks"
-  },
-  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+    "parent": "model_templates:block/block_bricks",
+    "textures": {
+        "0": "block/cinnabar_bricks",
+        "particle": "block/cinnabar_bricks"
+    },
+    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }

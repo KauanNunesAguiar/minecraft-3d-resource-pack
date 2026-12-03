@@ -1,13 +1,13 @@
 {
-  "parent": "better-3d-blocks_templates:block/bases/cube",
-  "textures": {
-    "particle": "#side",
-    "down": "#side",
-    "up": "#top",
-    "north": "#side",
-    "east": "#side",
-    "south": "#side",
-    "west": "#side"
-  },
-  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+    "parent": "model_templates:block/bases/cube",
+    "textures": {
+        "particle": "#side",
+        "down": "#side",
+        "up": "#top",
+        "north": "#side",
+        "east": "#side",
+        "south": "#side",
+        "west": "#side"
+    },
+    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }

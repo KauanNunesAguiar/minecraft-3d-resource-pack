@@ -1,5 +1,5 @@
 {
-  "parent": "better-3d-blocks_templates:block/slabs/cut_sandstone_top",
-  "textures": { "side": "minecraft:block/13", "top": "minecraft:block/4z" },
-  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+    "parent": "model_templates:block/slabs/cut_sandstone_top",
+    "textures": { "side": "minecraft:block/13", "top": "minecraft:block/4z" },
+    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }

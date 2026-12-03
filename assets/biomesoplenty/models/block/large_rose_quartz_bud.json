@@ -1,5 +1,5 @@
 {
-  "parent": "better-3d-blocks_templates:block/crystals/large_bud",
-  "textures": { "all": "biomesoplenty:block/large_rose_quartz_bud" },
-  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+    "parent": "model_templates:block/crystals/large_bud",
+    "textures": { "all": "biomesoplenty:block/large_rose_quartz_bud" },
+    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }
