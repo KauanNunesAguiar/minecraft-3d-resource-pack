@@ -1,5 +1,0 @@
-{
-    "parent": "model_templates:block/buttons/planks_pressed",
-    "textures": { "0": "betternether:block/anchor_tree_planks" },
-    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
-}

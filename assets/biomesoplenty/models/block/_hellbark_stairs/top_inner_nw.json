@@ -1,5 +1,0 @@
-{
-    "parent": "model_templates:block/stairs/planks/top_inner_nw",
-    "textures": { "all": "biomesoplenty:block/hellbark_planks" },
-    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
-}
