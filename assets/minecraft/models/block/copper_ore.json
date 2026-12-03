@@ -1,7 +1,7 @@
 {
   "__comment": "Made by The_Wild_Thomas (Discord : thomas0535)",
   "parent": "block/display_block",
-  "textures": { "all": "block/0v", "particle": "block/0v" },
+  "textures": { "all": "block/copper_ore", "particle": "block/copper_ore" },
   "elements": [
     {
       "from": [0.5, 0.5, 0.5],

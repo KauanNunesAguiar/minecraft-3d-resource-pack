@@ -1,5 +1,5 @@
 {
-    "parent": "model_templates:block/stairs/cobblestone/south",
-    "textures": { "all": "minecraft:block/0o" },
-    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+  "parent": "model_templates:block/stairs/cobblestone/south",
+  "textures": { "all": "minecraft:block/cobblestone" },
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }

@@ -1,7 +1,7 @@
 {
   "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved",
   "parent": "block/display_block",
-  "textures": { "all": "block/1n", "particle": "block/1n" },
+  "textures": { "all": "block/diamond_ore", "particle": "block/diamond_ore" },
   "elements": [
     {
       "from": [0.5, 0.5, 0.5],

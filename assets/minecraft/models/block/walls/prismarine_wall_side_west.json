@@ -1,6 +1,10 @@
 {
   "parent": "block/cube_all",
-  "textures": { "particle": "block/4p", "all": "block/4p", "wall": "#all" },
+  "textures": {
+    "particle": "block/prismarine",
+    "all": "block/prismarine",
+    "wall": "#all"
+  },
   "elements": [
     {
       "name": "wall",

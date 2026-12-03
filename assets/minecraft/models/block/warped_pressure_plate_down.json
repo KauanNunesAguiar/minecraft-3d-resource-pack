@@ -1,5 +1,5 @@
 {
-    "parent": "model_templates:block/pressure_plates/planks_down",
-    "textures": { "0": "minecraft:block/5w" },
-    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+  "parent": "model_templates:block/pressure_plates/planks_down",
+  "textures": { "0": "minecraft:block/warped_planks" },
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }

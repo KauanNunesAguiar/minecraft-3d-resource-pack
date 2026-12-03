@@ -6,7 +6,7 @@
     "north": "block/26",
     "east": "block/27",
     "up": "block/28",
-    "down": "block/n"
+    "down": "block/birch_planks"
   },
   "elements": [
     {

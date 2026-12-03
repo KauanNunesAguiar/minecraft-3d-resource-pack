@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/wall_inventory",
-  "textures": { "all": "block/3j", "wall": "#all" },
+  "textures": { "all": "block/muddy_bricks", "wall": "#all" },
   "elements": [
     {
       "from": [4, 0, 4],

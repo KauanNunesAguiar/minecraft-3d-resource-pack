@@ -2,7 +2,11 @@
   "format_version": "1.21.11",
   "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved",
   "parent": "block/display_block",
-  "textures": { "particle": "block/x", "side": "block/x", "top": "block/3p" },
+  "textures": {
+    "particle": "block/x",
+    "side": "block/x",
+    "top": "block/oak_planks"
+  },
   "elements": [
     {
       "from": [0, 0, 0],

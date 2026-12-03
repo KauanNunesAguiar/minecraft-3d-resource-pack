@@ -1,6 +1,9 @@
 {
   "__comment": "Made by The_Wild_Thomas (Discord : thomas0535)",
   "parent": "block/coal_ore",
-  "textures": { "all": "block/1b", "particle": "block/1b" },
+  "textures": {
+    "all": "block/deepslate_coal_ore",
+    "particle": "block/deepslate_coal_ore"
+  },
   "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }

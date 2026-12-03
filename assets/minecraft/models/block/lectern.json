@@ -4,7 +4,7 @@
   "parent": "block/block",
   "textures": {
     "front": "block/31",
-    "bottom": "block/3p",
+    "bottom": "block/oak_planks",
     "base": "block/30",
     "particle": "block/32",
     "sides": "block/32",

@@ -1,5 +1,5 @@
 {
-    "parent": "model_templates:block/stairs/mud_bricks/west",
-    "textures": { "all": "minecraft:block/3j" },
-    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+  "parent": "model_templates:block/stairs/mud_bricks/west",
+  "textures": { "all": "minecraft:block/muddy_bricks" },
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }

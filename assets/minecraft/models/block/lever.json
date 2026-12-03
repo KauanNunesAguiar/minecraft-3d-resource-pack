@@ -3,8 +3,8 @@
   "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved",
   "ambientocclusion": false,
   "textures": {
-    "particle": "block/0o",
-    "base": "block/0o",
+    "particle": "block/cobblestone",
+    "base": "block/cobblestone",
     "lever": "block/34"
   },
   "elements": [

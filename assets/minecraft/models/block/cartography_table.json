@@ -8,7 +8,7 @@
     "south": "block/05",
     "west": "block/06",
     "up": "block/08",
-    "down": "block/17"
+    "down": "block/dark_oak_planks"
   },
   "elements": [
     {

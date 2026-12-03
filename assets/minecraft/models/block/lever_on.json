@@ -2,8 +2,8 @@
   "__comment": "Made by The_Wild_Thomas (Discord : thomas0535)",
   "ambientocclusion": false,
   "textures": {
-    "base": "block/0o",
-    "particle": "block/0o",
+    "base": "block/cobblestone",
+    "particle": "block/cobblestone",
     "lever": "block/34"
   },
   "elements": [

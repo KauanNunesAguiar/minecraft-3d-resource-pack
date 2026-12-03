@@ -1,5 +1,5 @@
 {
-    "parent": "model_templates:block/walls/bricked_wall_side_tall_west",
-    "textures": { "all": "minecraft:block/3i" },
-    "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+  "parent": "model_templates:block/walls/bricked_wall_side_tall_west",
+  "textures": { "all": "minecraft:block/mossy_stone_bricks" },
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }

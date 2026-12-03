@@ -1,6 +1,6 @@
 {
   "parent": "block/cube_all",
-  "textures": { "all": "block/4p", "wall": "#all" },
+  "textures": { "all": "block/prismarine", "wall": "#all" },
   "elements": [
     {
       "from": [0, 0, 5],
