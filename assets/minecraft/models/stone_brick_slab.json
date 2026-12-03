@@ -1,0 +1,5 @@
+{
+  "parent": "templates:block/slabs/bricked",
+  "textures": { "all": "minecraft:block/5k" },
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
+}

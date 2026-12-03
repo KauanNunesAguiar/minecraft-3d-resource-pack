@@ -1,0 +1,30 @@
+{
+  "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved",
+  "parent": "templates:block/bases/block",
+  "elements": [
+    {
+      "from": [7, 15.499, 7],
+      "to": [9, 15.999, 9],
+      "faces": {
+        "north": { "uv": [7, 3, 9, 3.5], "texture": "#all" },
+        "east": { "uv": [7, 0, 9, 0.5], "texture": "#all" },
+        "south": { "uv": [7, 2, 9, 2.5], "texture": "#all" },
+        "west": { "uv": [7, 1, 9, 1.5], "texture": "#all" },
+        "up": { "uv": [7, 8, 9, 10], "texture": "#all" },
+        "down": { "uv": [7, 9, 9, 11], "texture": "#all" }
+      }
+    },
+    {
+      "from": [7, -0.001, 7],
+      "to": [9, 0.499, 9],
+      "faces": {
+        "north": { "uv": [7, 3, 9, 3.5], "texture": "#all" },
+        "east": { "uv": [7, 0, 9, 0.5], "texture": "#all" },
+        "south": { "uv": [7, 2, 9, 2.5], "texture": "#all" },
+        "west": { "uv": [7, 1, 9, 1.5], "texture": "#all" },
+        "up": { "uv": [7, 8, 9, 10], "texture": "#all" },
+        "down": { "uv": [7, 9, 9, 11], "texture": "#all" }
+      }
+    }
+  ]
+}
