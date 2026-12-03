@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
-  "textures": { "all": "block/muddy_bricks" },
+  "textures": { "all": "block/mud_bricks" },
   "elements": [
     {
       "from": [5, 1, -0.5],
