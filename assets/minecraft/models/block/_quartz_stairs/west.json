@@ -1,5 +1,5 @@
 {
   "parent": "model_templates:block/stairs/polished/west",
-  "textures": { "all": "minecraft:block/quatz_block_top" },
+  "textures": { "all": "minecraft:block/quartz_block_top" },
   "credit": "Made by Thomas BLANC (Discord : thomas0535 <thb5309@gmail.com>), all rights reserved"
 }
