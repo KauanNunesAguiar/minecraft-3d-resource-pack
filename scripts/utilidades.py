@@ -51,9 +51,20 @@ def parte_positiva(grade):
     return [[h if h > 0 else 0.0 for h in linha] for linha in grade]
 
 
-def parte_negativa(grade):
-    """Profundidades dos recessos, sempre positivas (0 = sem recesso)."""
-    return [[-h if h < 0 else 0.0 for h in linha] for linha in grade]
+def parte_negativa(grade, passo=None):
+    """Profundidades dos recessos, sempre positivas (0 = sem recesso).
+    Com passo, cada profundidade é arredondada para múltiplo do passo (mínimo 1 passo).
+    """
+
+    def profundidade(h):
+        if h >= 0:
+            return 0.0
+        d = -h
+        if passo:
+            d = max(passo, round(d / passo) * passo)
+        return round(d, 4)
+
+    return [[profundidade(h) for h in linha] for linha in grade]
 
 
 def tem_relevo(relevo):

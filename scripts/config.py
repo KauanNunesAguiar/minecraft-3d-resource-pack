@@ -6,6 +6,15 @@ RELEVO_MAX = 1.5  # relevo máximo em px (1 bloco = 16 px), para fora e para den
 PASSO_RELEVO = 0.05  # resolução do slider
 DESFAZER_MAX = 50  # quantas ações ficam guardadas para desfazer
 EPS_BORDA = 0.02  # afastamento (em px) das bordas do relevo que tocam a borda do bloco
+SALTO_MIN_BASE = (
+    2.0  # queda mínima de volume entre duas caixas seguidas para separar Base de Base2
+)
+FRACAO_MIN_BASE = (
+    0.01  # só considera cortes entre caixas com pelo menos 1% do volume da maior
+)
+PASSO_RECESSO = None  # ex.: 0.1 arredonda a profundidade dos recessos para múltiplos de 0,1 (menos peças)
+TOLERANCIA_ROTULO_MISTO = 0.02  # fração máxima da área visível de uma face que pode ter rótulo diferente do dominante
+
 
 FACES = ["north", "south", "west", "east", "up", "down"]
 NOMES_FACE = {

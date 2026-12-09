@@ -1,8 +1,16 @@
 """Relevo negativo (recesso): cria a base do cubo cortada em caixas, com os buracos vazios."""
 
+import heapq
 from itertools import permutations, product
 
-from config import EIXO_DO_LADO, FACES, NORMAL, PROJECAO, TAMANHO
+from config import (
+    EIXO_DO_LADO,
+    FACES,
+    NORMAL,
+    PROJECAO,
+    TAMANHO,
+    TOLERANCIA_ROTULO_MISTO,
+)
 from geometria import arredonda, pontos_da_face
 
 
@@ -81,14 +89,35 @@ def rotulo_da_face(cel, d, ctx):
     return ("rec", d if d in origens else origens[0])
 
 
+def _area_da_celula(cel, d, ctx):
+    """Área da face d da célula (produto das medidas nos dois eixos paralelos à face)."""
+    eixo = EIXO_DO_LADO[d]
+    area = 1.0
+    for e in range(3):
+        if e != eixo:
+            area *= ctx["medidas"][e][cel[e]]
+    return area
+
+
+def areas_por_rotulo(caixa, d, ctx):
+    """Área visível de cada rótulo na face d da caixa (células escondidas são ignoradas)."""
+    areas = {}
+    for c in camada_da_caixa(caixa, d):
+        r = rotulo_da_face(c, d, ctx)
+        if r is not None:
+            areas[r] = areas.get(r, 0.0) + _area_da_celula(c, d, ctx)
+    return areas
+
+
 def caixa_valida(caixa, ctx):
-    """Cada face da caixa precisa ser homogênea: toda escondida, ou toda visível com um só rótulo.
-    Assim nenhuma face fica parcialmente interna (o que causaria linhas vistas através do bloco).
-    """
+    """Em cada face, vale o rótulo dominante. Rótulos minoritários são tolerados
+    enquanto somarem pouca área (TOLERANCIA_ROTULO_MISTO)."""
     for d in FACES:
-        rotulos = {rotulo_da_face(c, d, ctx) for c in camada_da_caixa(caixa, d)}
-        if len(rotulos) > 1:
-            return False
+        areas = areas_por_rotulo(caixa, d, ctx)
+        if len(areas) > 1:
+            total = sum(areas.values())
+            if total - max(areas.values()) > TOLERANCIA_ROTULO_MISTO * total:
+                return False
     return True
 
 
@@ -101,29 +130,104 @@ def _fatia_livre(caixa, eixo, livres):
     return all(c in livres for c in product(*faixas))
 
 
-def _expandir(caixa, ordem, dim, livres, ctx):
-    cresceu = True
-    while cresceu:
-        cresceu = False
-        for eixo in ordem:
-            nova = list(caixa)
-            nova[2 * eixo + 1] += 1
-            if nova[2 * eixo + 1] > dim[eixo]:
-                continue
-            if not _fatia_livre(nova, eixo, livres):
-                continue
-            if caixa_valida(nova, ctx):
-                caixa = nova
-                cresceu = True
+def _run_livre(semente, eixo, dim, livres):
+    """Quantas células livres seguidas existem a partir da semente no eixo dado."""
+    p, n = list(semente), 0
+    while p[eixo] < dim[eixo] and tuple(p) in livres:
+        n += 1
+        p[eixo] += 1
+    return n
+
+
+def _crescer_resto(caixa, eixos, dim, livres, ctx):
+    """Cresce os eixos restantes até o limite livre e recua até a caixa ficar válida."""
+    for eixo in eixos:
+        maximo = list(caixa)
+        while True:
+            n = list(maximo)
+            n[2 * eixo + 1] += 1
+            if n[2 * eixo + 1] > dim[eixo] or not _fatia_livre(n, eixo, livres):
+                break
+            maximo = n
+        while maximo[2 * eixo + 1] > caixa[2 * eixo] + 1 and not caixa_valida(
+            maximo, ctx
+        ):
+            maximo[2 * eixo + 1] -= 1
+        caixa = maximo
     return caixa
 
 
+def _melhor_caixa(semente, dim, livres, ctx, volume, medidas):
+    """Para cada ordem de eixos (a, b, c), testa vários comprimentos em 'a' (do maior para o menor),
+    cresce b e c o máximo possível e fica com a caixa válida de maior volume.
+    Testar comprimentos menores em 'a' é o que acha caixas como x de 0,1 a 15,9
+    quando o espaço livre vai até 16 mas, mais adiante, a coluna da borda está ocupada.
+    """
+    melhor = None
+    runs = [_run_livre(semente, e, dim, livres) for e in range(3)]
+    for a, b, c in permutations((0, 1, 2)):
+        for comp in range(runs[a], 0, -1):
+            if melhor is not None:
+                lim = 1.0  # limite superior do volume com este comprimento em 'a'
+                for e, n in ((a, comp), (b, runs[b]), (c, runs[c])):
+                    lim *= sum(medidas[e][semente[e] + t] for t in range(n))
+                if lim <= volume(melhor) + 1e-9:
+                    break
+            caixa = [
+                semente[0],
+                semente[0] + 1,
+                semente[1],
+                semente[1] + 1,
+                semente[2],
+                semente[2] + 1,
+            ]
+            caixa[2 * a + 1] = semente[a] + comp
+            caixa = _crescer_resto(caixa, (b, c), dim, livres, ctx)
+            if not caixa_valida(caixa, ctx):
+                continue
+            if melhor is None or volume(caixa) > volume(melhor):
+                melhor = caixa
+    if melhor is None:  # a célula sozinha sempre é válida
+        melhor = [
+            semente[0],
+            semente[0] + 1,
+            semente[1],
+            semente[1] + 1,
+            semente[2],
+            semente[2] + 1,
+        ]
+    return melhor
+
+
+def _limite_superior(semente, dim, livres, medidas):
+    """Volume máximo que uma caixa com esta semente (como canto mínimo) poderia ter:
+    produto do comprimento livre em cada eixo. Serve só para ordenar a fila."""
+    volume = 1.0
+    for eixo in range(3):
+        p, tamanho = list(semente), 0.0
+        while p[eixo] < dim[eixo] and tuple(p) in livres:
+            tamanho += medidas[eixo][p[eixo]]
+            p[eixo] += 1
+        volume *= tamanho
+    return volume
+
+
 def decompor_base(recessos):
-    """Corta o cubo cheio em caixas, deixando os recessos vazios. Para cada semente,
-    testa as 6 ordens de crescimento e fica com a caixa de maior volume."""
+    """Corta o cubo cheio em caixas, deixando os recessos vazios.
+    Escolhe sempre a maior caixa disponível (guloso por volume), então a lista devolvida
+    já vem ordenada da maior para a menor."""
     xs, ys, zs, fontes = preparar_celulas(recessos)
     dim = (len(xs) - 1, len(ys) - 1, len(zs) - 1)
-    ctx = {"nx": dim[0], "ny": dim[1], "nz": dim[2], "fontes": fontes}
+    coords = (xs, ys, zs)
+    medidas = [[c[n + 1] - c[n] for n in range(len(c) - 1)] for c in coords]
+    ctx = {
+        "nx": dim[0],
+        "ny": dim[1],
+        "nz": dim[2],
+        "fontes": fontes,
+        "medidas": medidas,
+    }
+
     livres = {
         (i, j, k)
         for i in range(dim[0])
@@ -136,32 +240,37 @@ def decompor_base(recessos):
         i0, i1, j0, j1, k0, k1 = c
         return (xs[i1] - xs[i0]) * (ys[j1] - ys[j0]) * (zs[k1] - zs[k0])
 
+    # fila de prioridade "preguiçosa": a chave é um limite superior, recalculado ao sair da fila
+    fila = [(-_limite_superior(s, dim, livres, medidas), s) for s in livres]
+    heapq.heapify(fila)
+
     caixas = []
-    for k in range(dim[2]):
-        for j in range(dim[1]):
-            for i in range(dim[0]):
-                if (i, j, k) not in livres:
-                    continue
-                melhor = None
-                for ordem in permutations((0, 1, 2)):
-                    candidata = _expandir(
-                        [i, i + 1, j, j + 1, k, k + 1], ordem, dim, livres, ctx
-                    )
-                    if melhor is None or volume(candidata) > volume(melhor):
-                        melhor = candidata
-                livres.difference_update(celulas(melhor))
-                caixas.append(melhor)
+    while fila:
+        _, semente = heapq.heappop(fila)
+        if semente not in livres:  # já foi consumida por outra caixa
+            continue
+
+        caixa = _melhor_caixa(semente, dim, livres, ctx, volume, medidas)
+        v = volume(caixa)
+        if (
+            fila and v < -fila[0][0] - 1e-9
+        ):  # outra semente pode render mais: volta pra fila
+            heapq.heappush(fila, (-v, semente))
+            continue
+        livres.difference_update(celulas(caixa))
+        caixas.append(caixa)
 
     saida = []
-    for caixa in caixas:
+    for caixa in caixas:  # já em ordem decrescente de volume
         i0, i1, j0, j1, k0, k1 = caixa
         de = [xs[i0], ys[j0], zs[k0]]
         para = [xs[i1], ys[j1], zs[k1]]
         lados = {}
         for d in FACES:
-            rotulo = rotulo_da_face(camada_da_caixa(caixa, d)[0], d, ctx)  # homogêneo
-            if rotulo is not None:
-                lados[d] = rotulo
+            areas = areas_por_rotulo(caixa, d, ctx)
+            if areas:  # rótulo dominante entre as células visíveis
+                lados[d] = max(areas, key=areas.get)
+
         if lados:  # caixa totalmente escondida não precisa de elemento
             saida.append((de, para, lados))
     return saida

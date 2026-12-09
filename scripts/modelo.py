@@ -1,10 +1,40 @@
 """Monta o model completo: base (com recessos) e relevo positivo de cada face."""
 
-from config import FACES, NOMES_FACE, ORDEM_BLOCKBENCH, PARENT_MODELO, PREFIXO_TEXTURA
+from config import (
+    FACES,
+    FRACAO_MIN_BASE,
+    NOMES_FACE,
+    ORDEM_BLOCKBENCH,
+    PARENT_MODELO,
+    PASSO_RECESSO,
+    PREFIXO_TEXTURA,
+    SALTO_MIN_BASE,
+)
 from recesso import caixa_do_recesso, decompor_base, elemento_base
 from relevo import caixa_do_relevo, elemento_relevo
 from retangulos import agrupar_retangulos
 from utilidades import parte_negativa, parte_positiva, texturas_usadas
+
+
+def volume_da_caixa(de, para):
+    return (para[0] - de[0]) * (para[1] - de[1]) * (para[2] - de[2])
+
+
+def quantas_na_base(base):
+    """Quantas das maiores caixas vão para "Base". Procura a maior queda de volume entre
+    caixas seguidas (ignorando as minúsculas) e corta ali. Sem queda clara, só a maior.
+    """
+    vols = [
+        volume_da_caixa(d, p) for d, p, _ in base
+    ]  # base já ordenada, da maior para a menor
+    corte, melhor = 1, 0.0
+    for i in range(len(vols) - 1):
+        if vols[i] < FRACAO_MIN_BASE * vols[0]:
+            break
+        salto = vols[i] / vols[i + 1] if vols[i + 1] > 0 else float("inf")
+        if salto > melhor:
+            melhor, corte = salto, i + 1
+    return corte if melhor >= SALTO_MIN_BASE else 1
 
 
 def gerar_elementos(faces, texturas, nomes, tex_de_face):
@@ -12,7 +42,9 @@ def gerar_elementos(faces, texturas, nomes, tex_de_face):
     recessos = []
     for f in FACES:
         grade = texturas[faces[f]]["relevo"]
-        for u0, v0, u1, v1, d in agrupar_retangulos(parte_negativa(grade)):
+        for u0, v0, u1, v1, d in agrupar_retangulos(
+            parte_negativa(grade, PASSO_RECESSO)
+        ):
             de, para = caixa_do_recesso(f, u0, v0, u1, v1, d)
             recessos.append((de, para, f))
 
@@ -21,11 +53,16 @@ def gerar_elementos(faces, texturas, nomes, tex_de_face):
     else:
         base = [([0, 0, 0], [16, 16, 16], {d: ("out", d) for d in FACES})]
 
-    elementos, pastas = [], {"Base": []}
+        base.sort(key=lambda b: volume_da_caixa(b[0], b[1]), reverse=True)
+    n_principal = quantas_na_base(base)
+    elementos, pastas = [], {"Base": [], "Base2": []}
     for i, (de, para, lados) in enumerate(base, start=1):
-        nome = f"base_{i:03d}"
+        if i <= n_principal:
+            grupo, nome = "Base", f"base_{i:03d}"
+        else:
+            grupo, nome = "Base2", f"base2_{i - n_principal:03d}"
         elementos.append(elemento_base(nome, de, para, lados, tex_de_face))
-        pastas["Base"].append(nome)
+        pastas[grupo].append(nome)
 
     for f in FACES:
         pasta = pastas.setdefault(NOMES_FACE[f], [])
